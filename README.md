@@ -55,9 +55,9 @@ Waldrich Images draws the image on the processor, so it is as smooth without a g
 - The wallpaper is the file itself, so it has to stay where it is. A kind that Plasma may show with wrong colors or read slowly (RAW, OpenEXR, PSD, TIFF and others), or an image with changes that weren't saved, gets a copy in `~/.local/share/waldrich-images/wallpapers`. The copies are never deleted for you. The lock screen isn't changed.
 - Colors are converted to sRGB. The profile of your screen isn't used.
 
-### Dynamic Island
+### Waldrich Island
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) opens an image from the alert of its download, or of a screenshot that was just saved. That is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/51), not in a release yet.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) opens an image from the alert of its download, or of a screenshot that was just saved. That is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/51), not in a release yet.
 
 ## Not here
 
