@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Images
+# Waldrich Images
 
 **Your pictures, at once and in full, in dark and light glass, for KDE Plasma 6.**
 
@@ -15,7 +15,7 @@
 
 </div>
 
-Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Shot](https://github.com/jvwaldrich0/vitro-shot) and [Vitro Monitor](https://github.com/jvwaldrich0/vitro-monitor). It works with any Plasma theme, and follows your colors and accent.
+Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Screenshot](https://github.com/jvwaldrich0/waldrich-shot) and [Waldrich Monitor](https://github.com/jvwaldrich0/waldrich-monitor). It works with any Plasma theme, and follows your colors and accent.
 
 - **At once**: the next and the previous images are ready before you ask for them.
 - **Zoom where you point**, fit, real size, pan, turn, mirror, full screen and slideshow.
@@ -32,7 +32,7 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Shot](
 
 Measured against Gwenview 26.12.0, one after the other in the same virtual screen, with photos of 24 megapixels:
 
-| | Vitro Images | Gwenview |
+| | Waldrich Images | Gwenview |
 |---|---|---|
 | Start to the first image | 0.19 s | 0.42 s |
 | Next image | 0.02 s | 0.37 s |
@@ -43,7 +43,7 @@ Measured against Gwenview 26.12.0, one after the other in the same virtual scree
 
 Asked for several images in a row without a pause, one of them took 0.06 s here. In the first second with the 300-megapixel image both use about 1.85 GB. Gwenview's window was the smaller of the two.
 
-Vitro Images draws the image on the processor, so it is as smooth without a graphics card: 61 to 68 frames per second with software rendering while it zooms, pans and changes image.
+Waldrich Images draws the image on the processor, so it is as smooth without a graphics card: 61 to 68 frames per second with software rendering while it zooms, pans and changes image.
 
 ## Good to know
 
@@ -52,12 +52,12 @@ Vitro Images draws the image on the processor, so it is as smooth without a grap
 - Images close to the open one are kept in at most 256 MB. The full pixels are loaded only when you zoom in.
 - When memory is short, a huge image is shown smaller than it is, and the window says so.
 - Thumbnails are the ones that Dolphin and Gwenview use too.
-- The wallpaper is the file itself, so it has to stay where it is. A kind that Plasma may show with wrong colors or read slowly (RAW, OpenEXR, PSD, TIFF and others), or an image with changes that weren't saved, gets a copy in `~/.local/share/vitro-images/wallpapers`. The copies are never deleted for you. The lock screen isn't changed.
+- The wallpaper is the file itself, so it has to stay where it is. A kind that Plasma may show with wrong colors or read slowly (RAW, OpenEXR, PSD, TIFF and others), or an image with changes that weren't saved, gets a copy in `~/.local/share/waldrich-images/wallpapers`. The copies are never deleted for you. The lock screen isn't changed.
 - Colors are converted to sRGB. The profile of your screen isn't used.
 
-### Dynamic Island
+### Waldrich Island
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) opens an image from the alert of its download, or of a screenshot that was just saved. That is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/51), not in a release yet.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) opens an image from the alert of its download, or of a screenshot that was just saved. That is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/51), not in a release yet.
 
 ## Not here
 
@@ -70,8 +70,8 @@ You need Qt 6.9 or later, KWindowSystem 6, KService 6, KIO 6, exiv2, CMake and a
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem kservice kio exiv2
 sudo pacman -S --needed qt6-imageformats kimageformats libavif libheif libjxl libraw # more kinds of image
-git clone https://github.com/jvwaldrich0/vitro-images
-cd vitro-images
+git clone https://github.com/jvwaldrich0/waldrich-images
+cd waldrich-images
 ./install.sh
 ```
 

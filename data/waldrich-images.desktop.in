@@ -1,19 +1,19 @@
 [Desktop Entry]
 Type=Application
-Name=Vitro Images
+Name=Images
 GenericName=Image viewer
 GenericName[es]=Visor de imágenes
 GenericName[pt]=Visualizador de imagens
 Comment=See your images, and crop or turn them
 Comment[es]=Mira tus imágenes, recórtalas o gíralas
 Comment[pt]=Veja suas imagens, corte ou gire
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-images %u
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-images %u
 Icon=@APP_ID@
 Terminal=false
 StartupNotify=true
-StartupWMClass=vitro-images
+StartupWMClass=waldrich-images
 Categories=Qt;KDE;Graphics;Viewer;
-Keywords=photo;picture;image;viewer;crop;rotate;slideshow;gif;raw;vitro;foto;imagem;cortar;girar;imagen;recortar;
+Keywords=photo;picture;image;viewer;crop;rotate;slideshow;gif;raw;waldrich;foto;imagem;cortar;girar;imagen;recortar;
 # only what Gwenview opens too: for the others (RAW, PSD, HEIC...) this would become the default without being asked
 MimeType=inode/directory;image/avif;image/gif;image/heif;image/jpeg;image/jxl;image/png;image/bmp;image/x-eps;image/x-icns;image/x-portable-bitmap;image/x-portable-graymap;image/x-portable-pixmap;image/x-xbitmap;image/x-xpixmap;image/tiff;image/webp;image/x-tga;image/x-xcf;image/svg+xml;image/svg+xml-compressed;
 InitialPreference=0
@@ -23,4 +23,4 @@ Actions=slideshow;
 Name=Slideshow
 Name[es]=Presentación
 Name[pt]=Apresentação
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-images --slideshow %u
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-images --slideshow %u

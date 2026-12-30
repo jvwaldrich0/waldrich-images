@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.24)
-project(vitro-images VERSION 0.1.0 LANGUAGES CXX)
+project(waldrich-images VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(APP_ID io.github.jvwaldrich0.VitroImages)
+set(APP_ID lu.waldrich.Images)
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
@@ -23,16 +23,16 @@ set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set(CORE src/recipe.h src/apng.h src/apng.cpp src/decoder.h src/decoder.cpp src/pool.h src/pool.cpp src/folder.h src/folder.cpp src/plasma.h src/plasma.cpp src/viewer.h src/viewer.cpp src/canvas.h src/canvas.cpp)
 set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus KF6::WindowSystem KF6::Service KF6::KIOGui Exiv2::exiv2lib)
 
-qt_add_executable(vitro-images src/main.cpp)
-qt_add_qml_module(vitro-images URI VitroImages
+qt_add_executable(waldrich-images src/main.cpp)
+qt_add_qml_module(waldrich-images URI WaldrichImages
     SOURCES ${CORE} src/small.h src/small.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
-target_include_directories(vitro-images PRIVATE src)
-target_compile_definitions(vitro-images PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
-target_compile_options(vitro-images PRIVATE -Wall -Wextra)
-target_link_libraries(vitro-images PRIVATE ${LIBS} Qt6::Widgets)
-qt_add_resources(vitro-images "icon" PREFIX "/" BASE data FILES data/icon.svg)
-qt_add_translations(TARGETS vitro-images TS_FILES i18n/vitro-images_pt.ts i18n/vitro-images_es.ts RESOURCE_PREFIX /i18n)
+target_include_directories(waldrich-images PRIVATE src)
+target_compile_definitions(waldrich-images PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
+target_compile_options(waldrich-images PRIVATE -Wall -Wextra)
+target_link_libraries(waldrich-images PRIVATE ${LIBS} Qt6::Widgets)
+qt_add_resources(waldrich-images "icon" PREFIX "/" BASE data FILES data/icon.svg)
+qt_add_translations(TARGETS waldrich-images TS_FILES i18n/waldrich-images_pt.ts i18n/waldrich-images_es.ts RESOURCE_PREFIX /i18n)
 
 if(TARGET Qt6::Test)
     enable_testing()
@@ -44,7 +44,7 @@ if(TARGET Qt6::Test)
     set_tests_properties(images PROPERTIES TIMEOUT 180 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 
-configure_file(data/vitro-images.desktop.in ${APP_ID}.desktop @ONLY)
-install(TARGETS vitro-images)
+configure_file(data/waldrich-images.desktop.in ${APP_ID}.desktop @ONLY)
+install(TARGETS waldrich-images)
 install(FILES ${CMAKE_BINARY_DIR}/${APP_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME ${APP_ID}.svg)

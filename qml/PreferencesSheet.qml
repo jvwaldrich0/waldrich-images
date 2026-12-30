@@ -7,7 +7,7 @@ Sheet {
     glyph: "settings"
     light: true
     title: qsTr("Preferences")
-    subtitle: "Vitro Images " + Qt.application.version
+    subtitle: "Images " + Qt.application.version
     component Choice: Item {
         id: choice
         property string text

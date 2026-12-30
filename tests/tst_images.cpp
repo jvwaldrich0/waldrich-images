@@ -557,7 +557,7 @@ private Q_SLOTS:
     void wallpaper()
     {
         qputenv("XDG_DATA_HOME", at(u"data"_s).toUtf8());
-        const QString path = at(u"it's \"é\" #1 100%25 ?.png"_s), copies = at(u"data/vitro-images/wallpapers"_s);
+        const QString path = at(u"it's \"é\" #1 100%25 ?.png"_s), copies = at(u"data/waldrich-images/wallpapers"_s);
         QVERIFY(corners().save(path));
         Viewer viewer;
         viewer.openPath(path);
