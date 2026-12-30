@@ -602,7 +602,7 @@ void Viewer::setWallpaper()
         return;
     }
     // shortcut: the copies are never deleted, because another activity may show one; when they take too much room, ask Plasma for all of them
-    const QString to = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/vitro-images/wallpapers/"_s + QDateTime::currentDateTime().toString(u"yyyyMMdd-HHmmsszzz"_s) + (about[u"alpha"_s].toBool() ? u".png"_s : u".jpg"_s);
+    const QString to = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/waldrich-images/wallpapers/"_s + QDateTime::currentDateTime().toString(u"yyyyMMdd-HHmmsszzz"_s) + (about[u"alpha"_s].toBool() ? u".png"_s : u".jpg"_s);
     const Recipe recipe = this->recipe();
     m_pool.ask({{u"op"_s, u"wallpaper"_s}, {u"path"_s, m_path}, {u"to"_s, to}, {u"crop"_s, recipe.crop}, {u"flip"_s, recipe.flip}, {u"turn"_s, recipe.turn}, {u"box"_s, about[u"vector"_s].toBool() ? m_box : QSize()}, {u"most"_s, most()}}, Pool::Now, [this, to, name = name()](const QVariantMap &about, const QList<QImage> &) {
         if (const QString wrong = about[u"wrong"_s].toString(); wrong.isEmpty()) {

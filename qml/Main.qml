@@ -25,7 +25,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: single ? viewer.name : viewer.folder.path ? viewer.folder.name : "Vitro Images"
+    title: single ? viewer.name : viewer.folder.path ? viewer.folder.name : "Images"
     visible: true
     width: 1080
     height: 720

@@ -231,7 +231,7 @@ Picture thumbnail(const QString &path, int side, const QString &cache)
         kept.setText(u"Thumb::URI"_s, uri);
         kept.setText(u"Thumb::MTime"_s, time);
         kept.setText(u"Thumb::Size"_s, QString::number(file.size()));
-        kept.setText(u"Software"_s, u"Vitro Images"_s);
+        kept.setText(u"Software"_s, u"Waldrich Images"_s);
         QSaveFile out(name);
         if (out.open(QFile::WriteOnly)) {
             out.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
@@ -463,7 +463,7 @@ static int share(const QList<QImage> &images, QVariantMap &about)
         sheets.append(QVariantMap{{u"at"_s, size}, {u"width"_s, image.width()}, {u"height"_s, image.height()}, {u"line"_s, image.bytesPerLine()}, {u"alpha"_s, image.format() != QImage::Format_RGB32}});
         size += (image.sizeInBytes() + 63) / 64 * 64;
     }
-    const int fd = memfd_create("vitro-images", MFD_CLOEXEC | MFD_ALLOW_SEALING);
+    const int fd = memfd_create("waldrich-images", MFD_CLOEXEC | MFD_ALLOW_SEALING);
     if (fd < 0)
         return -1;
     void *memory = ftruncate(fd, size) ? MAP_FAILED : mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
