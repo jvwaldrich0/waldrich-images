@@ -94,7 +94,7 @@ Item {
         Shade { y: parent.t; width: tool.part.x * parent.width; height: parent.b - parent.t }
         Shade { x: (tool.part.x + tool.part.width) * parent.width; y: parent.t; width: parent.width - x; height: parent.b - parent.t }
     }
-    MouseArea { anchors { fill: parent; topMargin: 50 } } // the image doesn't move below
+    MouseArea { anchors { fill: parent; topMargin: Theme.px(50) } } // the image doesn't move below
     Item {
         id: frame
         x: tool.box.x
@@ -179,16 +179,16 @@ Item {
     Rectangle { // how many pixels stay
         x: tool.clamp(tool.box.x + (tool.box.width - width) / 2, 8, tool.width - width - 8)
         y: tool.box.y + 10
-        visible: tool.box.height > 60
+        visible: tool.box.height > 36 + height
         width: pixels.width + 20
-        height: 24
-        radius: 12
+        height: Theme.px(24)
+        radius: height / 2
         color: "#b0000000"
-        Text { id: pixels; anchors.centerIn: parent; color: "#ffffff"; font { pixelSize: 11; features: ({ "tnum": 1 }) } text: qsTr("%1 × %2").arg(Math.round(tool.part.width * tool.size.width)).arg(Math.round(tool.part.height * tool.size.height)) }
+        Text { id: pixels; anchors.centerIn: parent; color: "#ffffff"; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } text: qsTr("%1 × %2").arg(Math.round(tool.part.width * tool.size.width)).arg(Math.round(tool.part.height * tool.size.height)) }
     }
     Item {
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 14; rightMargin: 14 }
-        height: 62
+        height: Theme.px(62)
         Row {
             id: few
             visible: !tool.app.compact
@@ -203,7 +203,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             x: few.visible ? few.width + 6 : 0
             spacing: 6
-            Chip { visible: !few.visible; text: tool.shapes[tool.shape].name; set: true; tint: Theme.accent; onClicked: tool.app.pick(tool.shapes.map(s => ({ name: s.name })), tool.shape, mapToItem(null, 0, -220), i => tool.shape = i) }
+            Chip { visible: !few.visible; text: tool.shapes[tool.shape].name; set: true; tint: Theme.accent; onClicked: tool.app.pick(tool.shapes.map(s => ({ name: s.name })), tool.shape, mapToItem(null, 0, -Theme.px(220)), i => tool.shape = i) }
             GlyphButton { visible: tool.ratio > 0 && tool.ratio !== 1; above: true; glyph: "rotate-right"; label: tool.tall ? qsTr("Landscape") : qsTr("Portrait"); onClicked: tool.tall = !tool.tall }
         }
         Row {

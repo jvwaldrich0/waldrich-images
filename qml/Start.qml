@@ -9,11 +9,11 @@ Item {
     signal asked(bool folder)
     Column {
         anchors.centerIn: parent
-        width: Math.min(420, parent.width - 40)
+        width: Math.min(Theme.px(420), parent.width - 40)
         spacing: 8
         Image { anchors.horizontalCenter: parent.horizontalCenter; source: "qrc:/icon.svg"; sourceSize: Qt.size(96 * Screen.devicePixelRatio, 96 * Screen.devicePixelRatio); width: 96; height: 96 }
-        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: qsTr("Drop an image or a folder here"); wrapMode: Text.Wrap; color: Theme.text; font { pixelSize: 19; weight: Font.DemiBold } }
-        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: qsTr("or choose where to begin"); wrapMode: Text.Wrap; color: Theme.dim; font.pixelSize: 13 }
+        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: qsTr("Drop an image or a folder here"); wrapMode: Text.Wrap; color: Theme.text; font { pixelSize: Theme.px(19); weight: Font.DemiBold } }
+        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: qsTr("or choose where to begin"); wrapMode: Text.Wrap; color: Theme.dim; font.pixelSize: Theme.px(13) }
         Item { width: 1; height: 8 }
         Grid {
             anchors.horizontalCenter: parent.horizontalCenter

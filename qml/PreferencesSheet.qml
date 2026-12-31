@@ -13,8 +13,8 @@ Sheet {
         property string text
         default property alias content: end.data
         width: parent.width
-        height: 34
-        Text { anchors { left: parent.left; right: end.left; rightMargin: 12; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: choice.text; color: Theme.text; font.pixelSize: 13 }
+        height: Theme.px(34)
+        Text { anchors { left: parent.left; right: end.left; rightMargin: 12; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: choice.text; color: Theme.text; font.pixelSize: Theme.px(13) }
         Row { id: end; anchors { right: parent.right; verticalCenter: parent.verticalCenter } }
     }
     Choice {

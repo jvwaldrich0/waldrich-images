@@ -11,7 +11,7 @@ Item {
     readonly property bool full: app.full
     readonly property bool awake: !full || rest.running || touch.hovered || app.sheetOpen // in the full screen everything hides
     readonly property bool stripShown: app.stripOpen && !app.cropping && viewer.folder.count > 1
-    readonly property real side: app.infoOpen && !full && !app.cropping ? (app.compact ? 0 : 284) : 0
+    readonly property real side: app.infoOpen && !full && !app.cropping ? (app.compact ? 0 : 8 + Theme.px(276)) : 0
 
     Timer { id: rest; interval: 2200 }
     HoverHandler { property point last; onPointChanged: { const p = point.position; if (Math.hypot(p.x - last.x, p.y - last.y) > 3) { last = Qt.point(p.x, p.y); rest.restart(); } } }
@@ -27,11 +27,11 @@ Item {
         id: canvas
         readonly property int gap: stage.full ? 0 : 8
         x: gap
-        y: stage.full ? 0 : 50
+        y: stage.full ? 0 : bar.height
         width: parent.width - 2 * gap - shift
         height: parent.height - y - (stage.full ? 0 : low)
         property real shift: stage.side
-        property real low: stage.stripShown ? 84 : app.cropping ? 66 : gap
+        property real low: stage.stripShown ? 84 : app.cropping ? 4 + Theme.px(62) : gap
         Behavior on shift { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutCubic } }
         Behavior on low { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutCubic } }
         readonly property var app: stage.app
@@ -121,10 +121,10 @@ Item {
     Column { // when it can't be shown
         visible: stage.viewer.wrong !== ""
         anchors.centerIn: canvas
-        width: Math.min(340, canvas.width - 40)
+        width: Math.min(Theme.px(340), canvas.width - 40)
         spacing: 10
-        Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "broken-image"; size: 52; color: stage.full ? "#80ffffff" : Theme.faint }
-        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: stage.viewer.wrong ? stage.app.why(stage.viewer.wrong) : ""; color: stage.full ? "#f5f5f7" : Theme.dim; font.pixelSize: 14 }
+        Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "broken-image"; size: Theme.px(52); color: stage.full ? "#80ffffff" : Theme.faint }
+        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: stage.viewer.wrong ? stage.app.why(stage.viewer.wrong) : ""; color: stage.full ? "#f5f5f7" : Theme.dim; font.pixelSize: Theme.px(14) }
         PillButton { visible: stage.viewer.wrong !== "missing"; anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Open with…"); glyph: "open-in-new"; onClicked: stage.app.openWith(mapToItem(null, 0, height + 4)) }
     }
     Rectangle { // only when it takes long
@@ -138,7 +138,7 @@ Item {
         radius: 22
         color: Theme.float
         Rectangle { anchors { fill: parent; margins: 11 } radius: 11; color: "transparent"; border { width: 2.5; color: Theme.line } }
-        Item { anchors { fill: parent; margins: 11 } RotationAnimation on rotation { running: busy.late; loops: Animation.Infinite; from: 0; to: 360; duration: 900 } Rectangle { x: 8; width: 6; height: 6; radius: 3; color: Theme.accent; y: -1.5 } }
+        Item { anchors { fill: parent; margins: 11 } RotationAnimation on rotation { running: busy.late && Theme.pace > 0; loops: Animation.Infinite; from: 0; to: 360; duration: 900 } Rectangle { x: 8; width: 6; height: 6; radius: 3; color: Theme.accent; y: -1.5 } }
     }
 
     // over the image
@@ -147,9 +147,9 @@ Item {
         property alias glyph: sign.name
         property string label
         signal clicked
-        width: 40
-        height: 40
-        radius: 20
+        width: Theme.px(40)
+        height: width
+        radius: width / 2
         color: over.containsMouse ? Qt.lighter(Theme.float, Theme.dark ? 1.35 : 1) : Theme.float
         border.color: Theme.line
         opacity: over.containsMouse ? 1 : 0.85
@@ -158,7 +158,7 @@ Item {
         Accessible.role: Accessible.Button
         Accessible.name: label
         Accessible.onPressAction: clicked()
-        Glyph { id: sign; anchors.centerIn: parent; size: 24 }
+        Glyph { id: sign; anchors.centerIn: parent; size: Theme.px(24) }
         MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; onClicked: round.clicked() }
     }
     component Arrow: Item {
@@ -167,7 +167,7 @@ Item {
         readonly property bool can: stage.viewer.index >= 0 && stage.viewer.index + by >= 0 && stage.viewer.index + by < stage.viewer.folder.count
         x: by < 0 ? canvas.x : canvas.x + canvas.width - width
         y: canvas.y + canvas.height * 0.2
-        width: 72
+        width: 32 + Theme.px(40)
         height: canvas.height * 0.6
         visible: can && !stage.app.cropping
         HoverHandler { id: near }
@@ -191,8 +191,8 @@ Item {
         Behavior on opacity { NumberAnimation { duration: Theme.calm } }
         anchors { right: canvas.right; rightMargin: 12; bottom: canvas.bottom; bottomMargin: stage.full && stage.stripShown ? 96 : 12 }
         width: tools.width + 12
-        height: 38
-        radius: 19
+        height: Theme.px(38)
+        radius: height / 2
         color: Theme.float
         border.color: Theme.line
         MouseArea { anchors.fill: parent }
@@ -205,14 +205,14 @@ Item {
             GlyphButton { above: true; glyph: "remove"; label: qsTr("Smaller"); enabled: canvas.zoom > canvas.least * 1.001; onClicked: canvas.zoomTo(canvas.zoom / 1.25) }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                width: 48
+                width: Theme.px(48)
                 horizontalAlignment: Text.AlignHCenter
                 text: qsTr("%1%").arg(canvas.zoom < 0.0995 ? (canvas.zoom * 100).toLocaleString(Qt.locale(), "f", 1) : Math.round(canvas.zoom * 100))
                 color: Theme.text
-                font { pixelSize: 12; weight: Font.Medium; features: ({ "tnum": 1 }) }
+                font { pixelSize: Theme.px(12); weight: Font.Medium; features: ({ "tnum": 1 }) }
                 Accessible.role: Accessible.Button
                 Accessible.name: qsTr("Size: %1").arg(text)
-                MouseArea { anchors { fill: parent; margins: -6 } onClicked: stage.app.pick([25, 50, 100, 200, 400].map(n => ({ name: qsTr("%1%").arg(n) })), [25, 50, 100, 200, 400].indexOf(Math.round(canvas.zoom * 100)), mapToItem(null, -60, -190), i => canvas.zoomTo([0.25, 0.5, 1, 2, 4][i])) }
+                MouseArea { anchors { fill: parent; margins: -6 } onClicked: stage.app.pick([25, 50, 100, 200, 400].map(n => ({ name: qsTr("%1%").arg(n) })), [25, 50, 100, 200, 400].indexOf(Math.round(canvas.zoom * 100)), mapToItem(null, -60, -Theme.px(190)), i => canvas.zoomTo([0.25, 0.5, 1, 2, 4][i])) }
             }
             GlyphButton { above: true; glyph: "add"; label: qsTr("Larger"); enabled: canvas.zoom < canvas.most; onClicked: canvas.zoomTo(canvas.zoom * 1.25) }
             GlyphButton { above: true; glyph: "fit-screen"; label: canvas.fitted ? qsTr("Real size") : qsTr("Fit in the window"); active: !canvas.fitted; onClicked: canvas.fitted ? canvas.zoomTo(1) : canvas.fit() }
@@ -222,10 +222,10 @@ Item {
         visible: stage.viewer.limited > 0 && !canvas.fitted
         anchors { left: canvas.left; leftMargin: 12; bottom: canvas.bottom; bottomMargin: 12 }
         width: small.width + 24
-        height: 30
-        radius: 15
+        height: Theme.px(30)
+        radius: height / 2
         color: Theme.float
-        Text { id: small; anchors.centerIn: parent; text: qsTr("Too large for the memory: shown with %1% of its pixels").arg(stage.viewer.limited); color: Theme.dim; font.pixelSize: 12 }
+        Text { id: small; anchors.centerIn: parent; text: qsTr("Too large for the memory: shown with %1% of its pixels").arg(stage.viewer.limited); color: Theme.dim; font.pixelSize: Theme.px(12) }
     }
 
     Rectangle { // what was changed and isn't saved
@@ -234,12 +234,12 @@ Item {
         visible: opacity > 0
         opacity: on ? 1 : 0
         anchors.horizontalCenter: canvas.horizontalCenter
-        y: canvas.y + (stage.full ? 60 : 12) - (on ? 0 : 10)
+        y: canvas.y + (stage.full ? 10 + bar.height : 12) - (on ? 0 : 10)
         Behavior on y { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } }
         Behavior on opacity { NumberAnimation { duration: Theme.calm } }
         width: choices.width + 16
-        height: 44
-        radius: 22
+        height: Theme.px(44)
+        radius: height / 2
         color: Theme.float
         border.color: Theme.line
         MouseArea { anchors.fill: parent }
@@ -248,10 +248,10 @@ Item {
             x: 8
             anchors.verticalCenter: parent.verticalCenter
             spacing: 6
-            GlyphButton { anchors.verticalCenter: parent.verticalCenter; width: 32; height: 32; glyph: "undo"; label: qsTr("Undo"); enabled: stage.viewer.canUndo; onClicked: stage.viewer.undo() }
-            GlyphButton { anchors.verticalCenter: parent.verticalCenter; width: 32; height: 32; glyph: "redo"; label: qsTr("Redo"); enabled: stage.viewer.canRedo; onClicked: stage.viewer.redo() }
-            PillButton { height: 30; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Replace…"); visible: stage.viewer.canReplace; onClicked: stage.app.replace() }
-            PillButton { height: 30; anchors.verticalCenter: parent.verticalCenter; primary: true; text: qsTr("Save a copy…"); onClicked: stage.app.saveAs() }
+            GlyphButton { anchors.verticalCenter: parent.verticalCenter; width: Theme.px(32); height: width; glyph: "undo"; label: qsTr("Undo"); enabled: stage.viewer.canUndo; onClicked: stage.viewer.undo() }
+            GlyphButton { anchors.verticalCenter: parent.verticalCenter; width: Theme.px(32); height: width; glyph: "redo"; label: qsTr("Redo"); enabled: stage.viewer.canRedo; onClicked: stage.viewer.redo() }
+            PillButton { height: Theme.px(30); anchors.verticalCenter: parent.verticalCenter; text: qsTr("Replace…"); visible: stage.viewer.canReplace; onClicked: stage.app.replace() }
+            PillButton { height: Theme.px(30); anchors.verticalCenter: parent.verticalCenter; primary: true; text: qsTr("Save a copy…"); onClicked: stage.app.saveAs() }
         }
     }
 
@@ -260,7 +260,7 @@ Item {
     Item { // above
         id: bar
         width: parent.width
-        height: 50
+        height: Theme.px(50)
         y: stage.awake ? 0 : -height
         Behavior on y { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutCubic } }
         HoverHandler { id: touch; enabled: stage.full }
@@ -271,13 +271,13 @@ Item {
             x: stage.full ? 16 : stage.app.compact ? 84 : 92
             anchors.verticalCenter: parent.verticalCenter
             width: actions.x - x - 8
-            Text { width: parent.width; elide: Text.ElideMiddle; text: stage.viewer.name; textFormat: Text.PlainText; color: bar.ink; font { pixelSize: 14; weight: Font.DemiBold } }
+            Text { width: parent.width; elide: Text.ElideMiddle; text: stage.viewer.name; textFormat: Text.PlainText; color: bar.ink; font { pixelSize: Theme.px(14); weight: Font.DemiBold } }
             Text {
                 width: parent.width
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
                 color: bar.pale
-                font { pixelSize: 11; features: ({ "tnum": 1 }) }
+                font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) }
                 text: [stage.viewer.folder.count > 1 && stage.viewer.index >= 0 ? qsTr("%1 of %2").arg(stage.viewer.index + 1).arg(stage.viewer.folder.count) : "", stage.viewer.ready ? qsTr("%1 × %2").arg(stage.viewer.size.width).arg(stage.viewer.size.height) : ""].filter(t => t).join("  ·  ")
             }
         }
@@ -286,7 +286,7 @@ Item {
             anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
             spacing: 2
             enabled: !stage.app.cropping
-            component Act: GlyphButton { width: 32; height: 32; size: 18; tint: bar.pale }
+            component Act: GlyphButton { width: Theme.px(32); height: width; size: Theme.px(18); tint: bar.pale }
             Act { glyph: "grid-view"; label: qsTr("The folder"); onClicked: { stage.app.toFull(false); stage.app.toGrid(); } }
             Act { glyph: "rotate-right"; label: qsTr("Turn right"); enabled: stage.viewer.ready; onClicked: stage.viewer.turn(1) }
             Act { glyph: "crop"; label: qsTr("Crop"); enabled: stage.viewer.ready && !stage.viewer.moving; onClicked: stage.app.cropping = true }
@@ -315,10 +315,10 @@ Item {
         id: info
         app: stage.app
         readonly property bool on: stage.app.infoOpen && !stage.full && !stage.app.cropping
-        width: stage.app.compact ? Math.min(320, parent.width - 16) : 276
+        width: stage.app.compact ? Math.min(Theme.px(320), parent.width - 16) : Theme.px(276)
         x: parent.width - (on ? width + 8 : 0)
-        y: 50
-        height: parent.height - 58
+        y: bar.height
+        height: parent.height - y - 8
         visible: opacity > 0
         opacity: on ? 1 : 0
         Behavior on x { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutCubic } }

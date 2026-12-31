@@ -33,9 +33,9 @@ Rectangle {
         property string glyph
         property string title
         spacing: 8
-        height: 26
-        Glyph { anchors.verticalCenter: parent.verticalCenter; name: parent.glyph; size: 17; color: Theme.accent }
-        Text { anchors.verticalCenter: parent.verticalCenter; text: parent.title; color: Theme.text; font { pixelSize: 13; weight: Font.DemiBold } }
+        height: Theme.px(26)
+        Glyph { anchors.verticalCenter: parent.verticalCenter; name: parent.glyph; size: Theme.px(17); color: Theme.accent }
+        Text { anchors.verticalCenter: parent.verticalCenter; text: parent.title; color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.DemiBold } }
     }
     component Fact: Column {
         property string name
@@ -43,8 +43,8 @@ Rectangle {
         visible: value !== ""
         width: parent.width
         spacing: 1
-        Text { text: parent.name; color: Theme.dim; font.pixelSize: 11 }
-        TextEdit { width: parent.width; wrapMode: TextEdit.Wrap; readOnly: true; selectByMouse: true; textFormat: TextEdit.PlainText; text: parent.value; color: Theme.text; selectionColor: Qt.alpha(Theme.accent, 0.5); font { pixelSize: 13; features: ({ "tnum": 1 }) } }
+        Text { text: parent.name; color: Theme.dim; font.pixelSize: Theme.px(11) }
+        TextEdit { width: parent.width; wrapMode: TextEdit.Wrap; readOnly: true; selectByMouse: true; textFormat: TextEdit.PlainText; text: parent.value; color: Theme.text; selectionColor: Qt.alpha(Theme.accent, 0.5); font { pixelSize: Theme.px(13); features: ({ "tnum": 1 }) } }
     }
     component Shot: Rectangle { // one number of the camera
         id: shot
@@ -52,11 +52,11 @@ Rectangle {
         property string value
         visible: value !== ""
         width: (parent.width - 8) / 2
-        height: 48
+        height: Theme.px(48)
         radius: 10
         color: Theme.action
-        Text { x: 10; y: 7; text: shot.name; color: Theme.dim; font.pixelSize: 11 }
-        Text { x: 10; y: 23; width: parent.width - 16; elide: Text.ElideRight; text: shot.value; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 14; weight: Font.Medium; features: ({ "tnum": 1 }) } }
+        Text { x: 10; y: Theme.px(7); text: shot.name; color: Theme.dim; font.pixelSize: Theme.px(11) }
+        Text { x: 10; y: Theme.px(23); width: parent.width - 16; elide: Text.ElideRight; text: shot.value; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.Medium; features: ({ "tnum": 1 }) } }
     }
 
     Item {
@@ -64,13 +64,13 @@ Rectangle {
         x: 14
         y: 6
         width: parent.width - 20
-        height: 40
-        Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Information"); color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
+        height: Theme.px(40)
+        Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Information"); color: Theme.text; font { pixelSize: Theme.px(15); weight: Font.DemiBold } }
         GlyphButton { anchors { right: parent.right; verticalCenter: parent.verticalCenter } glyph: "close"; label: qsTr("Close"); onClicked: panel.app.infoOpen = false }
     }
     Flickable {
         id: flick
-        anchors { fill: parent; topMargin: 48; bottomMargin: 10; leftMargin: 14; rightMargin: 3 }
+        anchors { fill: parent; topMargin: 8 + head.height; bottomMargin: 10; leftMargin: 14; rightMargin: 3 }
         acceptedButtons: Qt.NoButton
         clip: true
         boundsBehavior: Flickable.StopAtBounds
