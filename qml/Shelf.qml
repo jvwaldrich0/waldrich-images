@@ -19,36 +19,36 @@ Item {
     Column {
         x: grid.app.filled && grid.app.full ? 16 : 92
         y: 0
-        height: 50
+        height: Theme.px(50)
         width: corner.x - x - 10
         Item {
             width: parent.width
-            height: 50
+            height: Theme.px(50)
             Column {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width
-                Text { width: parent.width; elide: Text.ElideMiddle; text: grid.folder.name; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold } }
-                Text { width: parent.width; elide: Text.ElideRight; text: grid.folder.count === 1 ? qsTr("1 image") : qsTr("%1 images").arg(grid.folder.count); color: Theme.dim; font { pixelSize: 11; features: ({ "tnum": 1 }) } }
+                Text { width: parent.width; elide: Text.ElideMiddle; text: grid.folder.name; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold } }
+                Text { width: parent.width; elide: Text.ElideRight; text: grid.folder.count === 1 ? qsTr("1 image") : qsTr("%1 images").arg(grid.folder.count); color: Theme.dim; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } }
             }
         }
     }
     Row {
         id: corner
         anchors { right: parent.right; rightMargin: 10 }
-        y: 9
+        y: (Theme.px(50) - height) / 2
         spacing: 2
-        Item { visible: !grid.app.compact; width: 116; height: 32; Slide { anchors { fill: parent; margins: 6 } live: true; label: qsTr("Size of the pictures"); value: (grid.wide - 110) / 190; onMoved: value => grid.app.pictureSize = 110 + value * 190 } }
-        GlyphButton { width: 32; height: 32; size: 18; glyph: "swap-vert"; label: qsTr("Order"); onClicked: grid.app.sortMenu(mapToItem(null, -80, height + 4)) }
-        GlyphButton { width: 32; height: 32; size: 18; glyph: "slideshow"; label: qsTr("Slideshow"); enabled: grid.folder.count > 0; onClicked: grid.app.present(true) }
-        GlyphButton { width: 32; height: 32; size: 18; glyph: "folder-open"; label: qsTr("Open a folder"); onClicked: grid.app.browse(true) }
-        GlyphButton { width: 32; height: 32; size: 18; glyph: "settings"; label: qsTr("Preferences"); onClicked: grid.app.prefer() }
+        Item { visible: !grid.app.compact; width: Theme.px(116); height: Theme.px(32); Slide { anchors { fill: parent; margins: 6 } live: true; label: qsTr("Size of the pictures"); value: (grid.wide - 110) / 190; onMoved: value => grid.app.pictureSize = 110 + value * 190 } }
+        GlyphButton { width: Theme.px(32); height: width; size: Theme.px(18); glyph: "swap-vert"; label: qsTr("Order"); onClicked: grid.app.sortMenu(mapToItem(null, -80, height + 4)) }
+        GlyphButton { width: Theme.px(32); height: width; size: Theme.px(18); glyph: "slideshow"; label: qsTr("Slideshow"); enabled: grid.folder.count > 0; onClicked: grid.app.present(true) }
+        GlyphButton { width: Theme.px(32); height: width; size: Theme.px(18); glyph: "folder-open"; label: qsTr("Open a folder"); onClicked: grid.app.browse(true) }
+        GlyphButton { width: Theme.px(32); height: width; size: Theme.px(18); glyph: "settings"; label: qsTr("Preferences"); onClicked: grid.app.prefer() }
     }
     GridView {
         id: view
         readonly property int across: Math.max(2, Math.floor(width / grid.wide))
-        anchors { fill: parent; topMargin: 50; leftMargin: 12; rightMargin: 12; bottomMargin: 8 }
+        anchors { fill: parent; topMargin: Theme.px(50); leftMargin: 12; rightMargin: 12; bottomMargin: 8 }
         cellWidth: Math.floor(width / across)
-        cellHeight: Math.round(cellWidth * 0.82) + 20
+        cellHeight: Math.round(cellWidth * 0.82) + 6 + Theme.px(14)
         acceptedButtons: Qt.NoButton
         boundsBehavior: Flickable.StopAtBounds
         clip: true
@@ -94,14 +94,14 @@ Item {
                 x: 10
                 y: 10
                 width: parent.width - 20
-                height: parent.height - 42
+                height: parent.height - 28 - Theme.px(14)
                 whole: true
                 radius: 8
                 viewer: grid.viewer
                 path: one.path
                 modified: one.modified
             }
-            Text { x: 10; y: parent.height - 25; width: parent.width - 20; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideMiddle; text: one.name; textFormat: Text.PlainText; color: one.now || over.containsMouse ? Theme.text : Theme.dim; font.pixelSize: 11 }
+            Text { x: 10; y: parent.height - 11 - Theme.px(14); width: parent.width - 20; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideMiddle; text: one.name; textFormat: Text.PlainText; color: one.now || over.containsMouse ? Theme.text : Theme.dim; font.pixelSize: Theme.px(11) }
             MouseArea {
                 id: over
                 anchors.fill: parent
@@ -119,8 +119,8 @@ Item {
         visible: grid.folder.listed && grid.folder.count === 0
         anchors.centerIn: parent
         spacing: 12
-        Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "photo-library"; size: 52; color: Theme.faint }
-        Text { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("No images in this folder"); color: Theme.dim; font.pixelSize: 14 }
+        Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "photo-library"; size: Theme.px(52); color: Theme.faint }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("No images in this folder"); color: Theme.dim; font.pixelSize: Theme.px(14) }
         PillButton { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Open another folder…"); glyph: "folder-open"; onClicked: grid.app.browse(true) }
     }
 }

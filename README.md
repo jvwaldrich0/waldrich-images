@@ -65,10 +65,10 @@ Drawing and writing on images, filters, light and color changes, resizing, red e
 
 ## Install
 
-You need Qt 6.9 or later, KWindowSystem 6, KService 6, KIO 6, exiv2, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later, KConfig 6, KWindowSystem 6, KService 6, KIO 6, exiv2, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem kservice kio exiv2
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem kservice kio exiv2
 sudo pacman -S --needed qt6-imageformats kimageformats libavif libheif libjxl libraw # more kinds of image
 git clone https://github.com/jvwaldrich0/waldrich-images
 cd waldrich-images

@@ -15,7 +15,7 @@ Window {
     property int pictureSize: 168 // in the grid
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
     readonly property bool full: visibility === Window.FullScreen
-    readonly property bool compact: width < 680
+    readonly property bool compact: width < Theme.px(680)
     readonly property bool sheetOpen: [ask, saveSheet, preferences, picker].some(s => s.open)
     readonly property bool single: viewer.path !== "" // one image, else the folder
     readonly property bool free: !sheetOpen && !cropping
@@ -29,8 +29,8 @@ Window {
     visible: true
     width: 1080
     height: 720
-    minimumWidth: 380
-    minimumHeight: 420
+    minimumWidth: Math.max(380, Theme.px(380))
+    minimumHeight: Math.max(420, Math.min(Theme.px(420), Screen.desktopAvailableHeight * 0.9))
 
     Settings {
         property alias info: window.infoOpen
@@ -224,7 +224,7 @@ Window {
                 window.startSystemMove();
         }
         onDoubleClicked: mouse => {
-            if (mouse.y < 48 && !window.full)
+            if (mouse.y < Theme.px(48) && !window.full)
                 window.filled ? window.showNormal() : window.showMaximized();
         }
     }
@@ -246,7 +246,7 @@ Window {
         focus: on
     }
     Loader { anchors.fill: parent; active: !window.single && window.viewer.folder.path === ""; sourceComponent: Start { app: window; onAsked: folder => dialog.show(folder) } }
-    WindowButtons { x: 18; y: 17.5; window: window; visible: !window.full }
+    WindowButtons { x: 18; y: Theme.px(25) - 7.5; window: window; visible: !window.full }
 
     DropArea {
         id: drop

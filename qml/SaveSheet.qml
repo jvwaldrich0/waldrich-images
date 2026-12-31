@@ -14,7 +14,7 @@ Sheet {
     subtitle: qsTr("In the same folder. The original stays as it is.")
     glyph: "save-as"
     first: name.input
-    cardWidth: 420
+    cardWidth: Theme.px(420)
     function show() {
         kinds = app.viewer.kinds();
         kind = 0;
@@ -36,7 +36,7 @@ Sheet {
             Chip { required property string modelData; required property int index; text: ({ jpg: "JPEG", png: "PNG", webp: "WebP" })[modelData]; set: sheet.kind === index; tint: Theme.accent; onClicked: sheet.kind = index }
         }
     }
-    Text { width: parent.width; wrapMode: Text.Wrap; font.pixelSize: 12; color: sheet.taken ? Theme.warning : Theme.dim; text: sheet.taken ? qsTr("There is a file with this name already.") : ({ jpg: qsTr("Small, for photos. What is transparent gets white."), png: qsTr("Exact, for drawings and screenshots."), webp: qsTr("Smaller than JPEG, but older programs may not open it.") })[sheet.kinds[sheet.kind]] ?? "" }
+    Text { width: parent.width; wrapMode: Text.Wrap; font.pixelSize: Theme.px(12); color: sheet.taken ? Theme.warning : Theme.dim; text: sheet.taken ? qsTr("There is a file with this name already.") : ({ jpg: qsTr("Small, for photos. What is transparent gets white."), png: qsTr("Exact, for drawings and screenshots."), webp: qsTr("Smaller than JPEG, but older programs may not open it.") })[sheet.kinds[sheet.kind]] ?? "" }
     buttons: [
         PillButton { text: qsTr("Cancel"); onClicked: sheet.dismiss() },
         PillButton { primary: true; text: qsTr("Save"); enabled: sheet.good; onClicked: sheet.save() }

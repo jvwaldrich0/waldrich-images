@@ -11,6 +11,7 @@ endif()
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS Quick Svg Widgets DBus LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(KF6Service REQUIRED)
 find_package(KF6KIO REQUIRED)
@@ -21,11 +22,11 @@ qt_standard_project_setup(REQUIRES 6.9 I18N_TRANSLATED_LANGUAGES pt es)
 file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set(CORE src/recipe.h src/apng.h src/apng.cpp src/decoder.h src/decoder.cpp src/pool.h src/pool.cpp src/folder.h src/folder.cpp src/plasma.h src/plasma.cpp src/viewer.h src/viewer.cpp src/canvas.h src/canvas.cpp)
-set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus KF6::WindowSystem KF6::Service KF6::KIOGui Exiv2::exiv2lib)
+set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus KF6::ConfigCore KF6::WindowSystem KF6::Service KF6::KIOGui Exiv2::exiv2lib)
 
 qt_add_executable(waldrich-images src/main.cpp)
 qt_add_qml_module(waldrich-images URI WaldrichImages
-    SOURCES ${CORE} src/small.h src/small.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES ${CORE} src/small.h src/small.cpp src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
 target_include_directories(waldrich-images PRIVATE src)
 target_compile_definitions(waldrich-images PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
@@ -42,6 +43,11 @@ if(TARGET Qt6::Test)
     target_link_libraries(tst_images PRIVATE ${LIBS} Qt6::Test)
     add_test(NAME images COMMAND tst_images)
     set_tests_properties(images PROPERTIES TIMEOUT 180 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    qt_add_executable(tst_look EXCLUDE_FROM_ALL tests/tst_look.cpp src/desktop.h src/desktop.cpp)
+    target_include_directories(tst_look PRIVATE src)
+    target_compile_options(tst_look PRIVATE -Wall -Wextra)
+    target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
 endif()
 
 configure_file(data/waldrich-images.desktop.in ${APP_ID}.desktop @ONLY)
